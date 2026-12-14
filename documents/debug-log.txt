@@ -17,4 +17,4 @@ Interface - At least one defining methods a fruit must contain
 Array/Arraylist - Coordinates at least
 File I/O - Maybe saving scores?
 Applicability - game
-The rest of the requirements I’m confident will come naturally with the other stuff
+The rest of the requirements I’m confident will come naturally with the other items
