@@ -36,7 +36,6 @@ public class GameWindow extends JComponent {
 				g.fillRect(row*CELL_SIZE, col*CELL_SIZE, CELL_SIZE, CELL_SIZE);
 			}
 		}
-		
 		//Grid lines
 		g.setColor(Color.darkGray);
 		for (int row = 0; row < GRID_SIZE; row++) {

@@ -17,6 +17,8 @@ public class MainGame {
 	public MainGame() {
 		board = new Board(GRID_SIZE, GRID_SIZE);
 		snake = new ArrayList<Cell>();
+		snake.add(new Cell(GRID_SIZE/2,GRID_SIZE/2, CellType.SNAKE));
+		board.setCellType(GRID_SIZE/2, GRID_SIZE/2, CellType.SNAKE);
 		superFruit = new SuperFruit();
 		rottenFruit = new RottenFruit();
 		normalFruit = new NormalFruit();
