@@ -20,7 +20,7 @@ public class SnakeGame  {
 		//Need to add a main menu and maybe an end screen?
 		SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame(title);
-            GameWindow gameWindow = new GameWindow();
+            GameWindow gameWindow = new GameWindow(game);
 
             frame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -29,9 +29,6 @@ public class SnakeGame  {
             frame.add(gameWindow);
             frame.setVisible(true);
         });
-		
-		
-		
 		
 		
 	}
