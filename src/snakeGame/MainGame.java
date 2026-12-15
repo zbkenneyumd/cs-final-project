@@ -1,13 +1,19 @@
 package snakeGame;
 
+import gui.*;
+
 import java.util.ArrayList;
 import java.util.Random;
 
 public class MainGame {
 	public static final int GRID_SIZE = 20;
+	public static final int GAME_PAUSED = 0;
+	public static final int GAME_ON = 1;
+	public static final int GAME_OVER = -1;
 	//Directions the snake can be moving in
 	
 	private int score;
+	private int gameState;
 	private ArrayList<Cell> snake;
 	private int tailProtection;	//How many updates the tail should be preserved
 	private Random rand = new Random();
@@ -20,10 +26,11 @@ public class MainGame {
 	
 	public MainGame() {
 		board = new Board(GRID_SIZE, GRID_SIZE);
+		gameState = GAME_PAUSED;
 		//Snake setup
 		snake = new ArrayList<Cell>();
 		snake.add(new Cell(GRID_SIZE/2,GRID_SIZE/2, CellType.SNAKE));
-		tailProtection = 5;
+		tailProtection = 2;
 		board.setCellType(GRID_SIZE/2, GRID_SIZE/2, CellType.SNAKE);
 		direction = Direc.UP;	//snake starts moving upward
 		nextDirection = Direc.UP;
@@ -71,7 +78,6 @@ public class MainGame {
 		for (Cell cell : snake) {
 			System.out.print(cell.toString() + ", ");
 		}
-		
 	}
 	//Finds the next cell the snake will go to and returns it
 	//Also verifies that the cell is within the game board (if not it kills snake)
@@ -92,7 +98,7 @@ public class MainGame {
 		} else {
 			System.out.println("Hit a wall!");
 			killSnake();
-			return null;
+			return new Cell(0,0);
 		}
 		return nextCell;
 	}
@@ -105,18 +111,26 @@ public class MainGame {
 		if (nextCellType == CellType.SNAKE) {
 			System.out.println("Snake hit itself!");
 			killSnake();
-		} else if (nextCellType == CellType.NORMAL) {
+		} 
+		//NORMAL FRUIT COLLISION BEHAVIOR
+		else if (nextCellType == CellType.NORMAL) {
 			System.out.println("Ate a normal fruit!");
-			normalFruit.hitBehavior();
+			score += normalFruit.getScoreChange();
+			tailProtection += normalFruit.getLengthChange();
 			randomizeFruit(normalFruit);
-			
-		} else if (nextCellType == CellType.ROTTEN) {
+		}
+		//ROTTEN FRUIT COLLISION BEHAVIOR
+		else if (nextCellType == CellType.ROTTEN) {
 			System.out.println("Ate a rotten fruit!");
-			rottenFruit.hitBehavior();
+			score += rottenFruit.getScoreChange();
+			resetTailProtection();	//snake loses any potential growth
 			randomizeFruit(rottenFruit);
-		} else if (nextCellType == CellType.SUPER) {
+		}
+		//SUPER FRUIT COLLISION BEHAVIOR
+		else if (nextCellType == CellType.SUPER) {
 			System.out.println("Ate a super fruit!");
-			superFruit.hitBehavior();
+			score += superFruit.getScoreChange();
+			tailProtection += superFruit.getLengthChange();
 			randomizeFruit(superFruit);
 		}
 		
@@ -127,6 +141,13 @@ public class MainGame {
 	}
 	public void resetTailProtection() {
 		tailProtection = 0;
+	}
+	
+	public void addScore(int n) {
+		score += n;
+	}
+	public void resetScore() {
+		score = 0;
 	}
 	
 	//Protects against making the snake move against itself, killing it
@@ -150,8 +171,18 @@ public class MainGame {
 		return board;
 	}
 	
+	public int getState() {
+		return gameState;
+	}
+	public void setState(int state) {
+		gameState = state;
+	}
+	
 	//Whatever happens when the snake needs to die goes in here
 	public void killSnake() {
-		System.exit(0);
+		gameState = -1;
+		System.out.println("\n==========GAME OVER==========");
+		System.out.println("Score: " + score + "\nLength: " + snake.size());
+		System.out.println("=============================\n");
 	}
 }

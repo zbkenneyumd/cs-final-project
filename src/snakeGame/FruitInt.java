@@ -1,6 +1,8 @@
 package snakeGame;
 
 public interface FruitInt {
-	//All fruits have a unique behavior when hit
-	public void hitBehavior();
+	
+	//All fruits must be able to modify score and length
+	public int getScoreChange();
+	public int getLengthChange();
 }

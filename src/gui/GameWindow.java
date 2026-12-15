@@ -22,15 +22,17 @@ public class GameWindow extends JComponent {
 		this.game = game;
 		initializeKeyBinds();
 		
-		//game moves snake and redraws board every 200 milliseconds
+		//game moves snake and redraws board every 100 milliseconds
 		timer = new Timer(100, new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				game.moveSnake();
+				if (game.getState() == -1) {
+					timer.stop();
+				}
 				repaint();
 				System.out.println(game.getDirection() + "\n");
 			}
 		});
-		timer.start();
 	}
 	
 	//Defines how the game board is drawn
@@ -72,9 +74,11 @@ public class GameWindow extends JComponent {
 		inputMap.put(KeyStroke.getKeyStroke("S"), "down");
 		inputMap.put(KeyStroke.getKeyStroke("A"), "left");
 		inputMap.put(KeyStroke.getKeyStroke("D"), "right");
+		//For starting game
+		inputMap.put(KeyStroke.getKeyStroke("ENTER"), "enter");
 		//For exiting game
 		inputMap.put(KeyStroke.getKeyStroke("ESCAPE"), "esc");
-	
+		
 		//KeyBind functions
 		actionMap.put("up", new AbstractAction() {
 			public void actionPerformed(ActionEvent e) {
@@ -96,6 +100,12 @@ public class GameWindow extends JComponent {
 				game.setDirection(Direc.RIGHT);
 			}
 		});
+		//Starts the game
+		actionMap.put("enter", new AbstractAction() {
+			public void actionPerformed(ActionEvent e) {
+				timer.start();
+			}
+		});
 		//Closes the whole game
 		actionMap.put("esc", new AbstractAction() {
 			public void actionPerformed(ActionEvent e) {
@@ -103,6 +113,4 @@ public class GameWindow extends JComponent {
 			}
 		});
 	}
-	
-	
 }
