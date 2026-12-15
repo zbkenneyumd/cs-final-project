@@ -1,8 +1,10 @@
 package gui;
 
 import java.awt.*;
+import java.awt.event.*;
+
 import javax.swing.*;
-import snakeGame.MainGame;
+import snakeGame.*;
 
 //Represents the window for the actual game
 public class GameWindow extends JComponent {
@@ -12,11 +14,23 @@ public class GameWindow extends JComponent {
 	public static final int PANEL_HEIGHT = CELL_SIZE * GRID_SIZE;
 	private JPanel gameGrid;
 	private MainGame game;
+	private Timer timer;
 	
 	public GameWindow(MainGame game) {
 		gameGrid = new JPanel();
 		setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
 		this.game = game;
+		initializeKeyBinds();
+		
+		//game moves snake and redraws board every 200 milliseconds
+		timer = new Timer(200, new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				game.moveSnake();
+				repaint();
+				System.out.println(game.getDirection());
+			}
+		});
+		timer.start();
 	}
 	
 	//Defines how the game board is drawn
@@ -31,8 +45,7 @@ public class GameWindow extends JComponent {
 		for (int row = 0; row < GRID_SIZE; row++) {
 			for (int col = 0; col < GRID_SIZE; col++) {
 				//This gets the color for the current object in the cell
-				g.setColor(game.getBoard().getCellType(col, row).getColor());
-				System.out.println(game.getBoard().getCellType(col, row));
+				g.setColor(game.getBoard().getCellType(row, col).getColor());
 				g.fillRect(row*CELL_SIZE, col*CELL_SIZE, CELL_SIZE, CELL_SIZE);
 			}
 		}
@@ -44,4 +57,52 @@ public class GameWindow extends JComponent {
 			}
 		}
 	}
+	
+	//KeyBinds for playing snake
+	private void initializeKeyBinds() {
+		InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+		ActionMap actionMap = getActionMap();
+		
+		//Movement binds
+		inputMap.put(KeyStroke.getKeyStroke("UP"), "up");
+		inputMap.put(KeyStroke.getKeyStroke("DOWN"), "down");
+		inputMap.put(KeyStroke.getKeyStroke("LEFT"), "left");
+		inputMap.put(KeyStroke.getKeyStroke("RIGHT"), "right");
+		inputMap.put(KeyStroke.getKeyStroke("W"), "up");
+		inputMap.put(KeyStroke.getKeyStroke("S"), "down");
+		inputMap.put(KeyStroke.getKeyStroke("A"), "left");
+		inputMap.put(KeyStroke.getKeyStroke("D"), "right");
+		//For exiting game
+		inputMap.put(KeyStroke.getKeyStroke("ESCAPE"), "esc");
+	
+		//KeyBind functions
+		actionMap.put("up", new AbstractAction() {
+			public void actionPerformed(ActionEvent e) {
+				game.setDirection(Direc.UP);
+			}
+		});
+		actionMap.put("down", new AbstractAction() {
+			public void actionPerformed(ActionEvent e) {
+				game.setDirection(Direc.DOWN);
+			}
+		});
+		actionMap.put("left", new AbstractAction() {
+			public void actionPerformed(ActionEvent e) {
+				game.setDirection(Direc.LEFT);
+			}
+		});
+		actionMap.put("right", new AbstractAction() {
+			public void actionPerformed(ActionEvent e) {
+				game.setDirection(Direc.RIGHT);
+			}
+		});
+		//Closes the whole game
+		actionMap.put("esc", new AbstractAction() {
+			public void actionPerformed(ActionEvent e) {
+				System.exit(0);
+			}
+		});
+	}
+	
+	
 }

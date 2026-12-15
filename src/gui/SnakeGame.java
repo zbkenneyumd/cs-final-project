@@ -19,16 +19,20 @@ public class SnakeGame  {
 		//Sets up the game board and menus
 		//Need to add a main menu and maybe an end screen?
 		SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame(title);
-            GameWindow gameWindow = new GameWindow(game);
-
+            //Frame setup
+			JFrame frame = new JFrame(title);
+            frame.getContentPane().setBackground(Color.BLACK);
             frame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            gameWindow.setBorder(BorderFactory.createMatteBorder(4,4,4,4,Color.darkGray));
             frame.setLayout(new GridBagLayout());
+            //Game area setup
+            GameWindow gameWindow = new GameWindow(game);
+            gameWindow.setBorder(BorderFactory.createMatteBorder(4,4,4,4,Color.darkGray));
             frame.add(gameWindow);
             frame.setVisible(true);
         });
+		
+		game.moveSnake();
 		
 		
 	}

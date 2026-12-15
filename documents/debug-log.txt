@@ -1,20 +1,16 @@
 ================================================================================
-Final Project Proposal: Snake Game
+Debug Log
 ================================================================================
 
-I want to make my own version of snake. I’m thinking of at least 3 fruits:
-normal, super (extra length), and rotten (removes score, same length). I would
-also implement a score and a main menu, maybe a fail screen. This is also easy
-to mold if I can condense some project or need to add some to fill a requirement.
-
-Project Requirements:
-Super/subclasses - A general fruit superclass with fruits as subclasses with
-				unique traits. Maybe a superclass to define different “screens”
-				(like a menu and game loop subclass). Also I’d probably be using
-				different classes for the different types of things that can be
-				in any one spot on the grid
-Interface - At least one defining methods a fruit must contain
-Array/Arraylist - Coordinates at least
-File I/O - Maybe saving scores?
-Applicability - game
-The rest of the requirements I’m confident will come naturally with the other items
+Bug one: 7:27 PM 12/14/2026
+Issue: Snake cell doesn't appear to move
+Troubleshooting:
+Added a print statement to show MainGame's direction variable
+	- Verified the direction variable was changing with keystrokes
+Added a print statement to show snake arraylist's cell information
+	- Found coordinates updating, but type reported as empty and not snake
+Fixed cell type, added print to confirm the arraylist has correct size
+Realized board was never updated, only arraylist.
+	- Fixed, snake now moves, snake direction is wrong however. The coordinates
+	  did not align with the cell on the board, which showed an issue with paintComponent
+	  has been fixed.

@@ -1,9 +1,20 @@
+================================================================================
 Final Project Proposal: Snake Game
-	I want to make my own version of snake. I’m thinking of at least 3 fruits: normal, super (extra length), and rotten (removes score, same length). I would also implement a score and a main menu, maybe a fail screen. This is also easy to mold if I can condense some project or need to add some to fill a requirement.
-Requirements:
-Super/subclasses - A general fruit superclass with fruits as subclasses with unique traits. Maybe a superclass to define different “screens” (like a menu and game loop subclass). Also I’d probably be using different classes for the different types of things that can be in any one spot on the grid
+================================================================================
+
+I want to make my own version of snake. I’m thinking of at least 3 fruits:
+normal, super (extra length), and rotten (removes score, same length). I would
+also implement a score and a main menu, maybe a fail screen. This is also easy
+to mold if I can condense some project or need to add some to fill a requirement.
+
+Project Requirements:
+Super/subclasses - A general fruit superclass with fruits as subclasses with
+				unique traits. Maybe a superclass to define different “screens”
+				(like a menu and game loop subclass). Also I’d probably be using
+				different classes for the different types of things that can be
+				in any one spot on the grid
 Interface - At least one defining methods a fruit must contain
 Array/Arraylist - Coordinates at least
 File I/O - Maybe saving scores?
 Applicability - game
-The rest of the stuff I’m confident will come naturally with the other stuff
+The rest of the requirements I’m confident will come naturally with the other items
