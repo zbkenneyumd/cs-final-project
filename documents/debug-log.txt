@@ -14,3 +14,16 @@ Realized board was never updated, only arraylist.
 	- Fixed, snake now moves, snake direction is wrong however. The coordinates
 	  did not align with the cell on the board, which showed an issue with paintComponent
 	  has been fixed.
+
+Bug two: 8:13 PM 12/14/2026
+Issue: Snake tail does not stay connected to head!
+Troubleshooting:
+Added print statement to print entire list of cells in snake
+	- Validated the arraylist is functioning properly
+	- board display does not reflect that (tail grows in the beginning and stops,
+	  leaving the head wandering around alone
+Added a statement to detect if tail is protected or removed
+	- Validated that tail is properly removed/protected
+Realized that board cell type may not match cell object type, investigated
+	- Found that moveSnake was resetting the cell behind the head and not the tail
+	  cell, problem resolved

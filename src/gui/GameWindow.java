@@ -23,11 +23,11 @@ public class GameWindow extends JComponent {
 		initializeKeyBinds();
 		
 		//game moves snake and redraws board every 200 milliseconds
-		timer = new Timer(200, new ActionListener() {
+		timer = new Timer(100, new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				game.moveSnake();
 				repaint();
-				System.out.println(game.getDirection());
+				System.out.println(game.getDirection() + "\n");
 			}
 		});
 		timer.start();

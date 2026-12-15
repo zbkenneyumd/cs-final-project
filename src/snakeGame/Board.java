@@ -14,6 +14,9 @@ public class Board {
 		}
 	}
 	
+	public Cell getCell(int x, int y) {
+		return board[y][x];
+	}
 	public CellType getCellType(int x, int y) {
 		return board[y][x].getType();
 	}

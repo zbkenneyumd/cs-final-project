@@ -9,81 +9,149 @@ public class MainGame {
 	
 	private int score;
 	private ArrayList<Cell> snake;
-	private int snakeLength;
+	private int tailProtection;	//How many updates the tail should be preserved
 	private Random rand = new Random();
 	private Board board;
 	private SuperFruit superFruit;
 	private RottenFruit rottenFruit;
 	private NormalFruit normalFruit;
 	private Direc direction;
+	private Direc nextDirection;
 	
 	public MainGame() {
 		board = new Board(GRID_SIZE, GRID_SIZE);
+		//Snake setup
 		snake = new ArrayList<Cell>();
 		snake.add(new Cell(GRID_SIZE/2,GRID_SIZE/2, CellType.SNAKE));
-		snakeLength = snake.size();
+		tailProtection = 5;
 		board.setCellType(GRID_SIZE/2, GRID_SIZE/2, CellType.SNAKE);
+		direction = Direc.UP;	//snake starts moving upward
+		nextDirection = Direc.UP;
+		//Fruit setup
 		superFruit = new SuperFruit();
 		rottenFruit = new RottenFruit();
 		normalFruit = new NormalFruit();
-		randomizeCell(superFruit);
-		randomizeCell(rottenFruit);
-		randomizeCell(normalFruit);
+		randomizeFruit(superFruit);
+		randomizeFruit(rottenFruit);
+		randomizeFruit(normalFruit);
 	}
 	
-	private void randomizeCell(Cell cell) {
+	private void randomizeFruit(Cell fruitCell) {
 		int randX = rand.nextInt(GRID_SIZE);
 		int randY = rand.nextInt(GRID_SIZE);
 		//Fruit can't be placed on top of an occupied cell
 		if (board.getCellType(randX, randY) == CellType.EMPTY) {
-			board.clearCell(cell.getX(), cell.getY());
-			cell.setCell(randX, randY);
-			board.setCellType(randX, randY, cell.getType());
+			board.clearCell(fruitCell.getX(), fruitCell.getY());
+			fruitCell.setCell(randX, randY);
+			board.setCellType(randX, randY, fruitCell.getType());
 		} else {
-			randomizeCell(cell);
+			randomizeFruit(fruitCell);
 		}
 	}
 	
 	public void moveSnake() {
+		direction = nextDirection;
+		Cell nextHead = nextCell();
+		checkCollision(nextHead);
+		nextHead.setType(CellType.SNAKE);
+		nextHead.setDirection(direction);
+		
+		//remove old cell if tail is not protected
+		if (tailProtection == 0) {
+			Cell tail = snake.get(snake.size()-1);
+			snake.remove(snake.size() - 1);
+			board.clearCell(tail.getX(), tail.getY());
+		}  else {
+			tailProtection--;
+			System.out.println("Tail protected!");
+		}
+		//Add the head in the new location
+		snake.add(0, nextHead);
+		board.setCellType(nextHead.getX(), nextHead.getY(), CellType.SNAKE);
+		for (Cell cell : snake) {
+			System.out.print(cell.toString() + ", ");
+		}
+		
+	}
+	//Finds the next cell the snake will go to and returns it
+	//Also verifies that the cell is within the game board (if not it kills snake)
+	public Cell nextCell() {
 		int x = snake.get(0).getX();
 		int y = snake.get(0).getY();
-		Cell newHead;
+		Cell nextCell;
 		
 		//y-coordinates go from top to bottom, so direction is inverted here
-		if (direction == Direc.UP) {
-			newHead = new Cell(x, y-1);
-			newHead.setDirection(Direc.UP);
-		} else if (direction == Direc.RIGHT) {
-			newHead = new Cell(x+1, y);
-			newHead.setDirection(Direc.RIGHT);
-		} else if (direction == Direc.DOWN) {
-			newHead = new Cell(x, y+1);
-			newHead.setDirection(Direc.DOWN);
+		if (direction == Direc.UP && y > 0) {
+			nextCell = board.getCell(x, y-1);
+		} else if (direction == Direc.RIGHT && x < GRID_SIZE-1) {
+			nextCell = board.getCell(x+1, y);
+		} else if (direction == Direc.DOWN && y < GRID_SIZE-1) {
+			nextCell = board.getCell(x, y+1);
+		} else if (direction == Direc.LEFT && x > 0) {
+			nextCell = board.getCell(x-1, y);
 		} else {
-			newHead = new Cell(x-1, y);
-			newHead.setDirection(Direc.LEFT);
+			System.out.println("Hit a wall!");
+			killSnake();
+			return null;
 		}
-		newHead.setType(CellType.SNAKE);
-		
-		
-		//Add the head in the new location, remove the tail
-		snake.add(0, newHead);
-		snake.remove(snake.size() - 1);
-		System.out.println(newHead.toString() + " Snake length:" + snakeLength);
-		
-		//Update board information
-		board.setCellType(newHead.getX(), newHead.getY(), CellType.SNAKE);
-		board.clearCell(x, y);
+		return nextCell;
 	}
 	
-	public void setDirection(Direc direction) {
-		this.direction = direction;
+	//This checks if a cell (head) is somewhere it shouldn't be
+	//Helper for moveSnake()
+	public void checkCollision(Cell nextHead) {
+		CellType nextCellType = board.getCellType(nextHead.getX(), nextHead.getY());
+		//Defines behavior for hitting a snake or various fruit
+		if (nextCellType == CellType.SNAKE) {
+			System.out.println("Snake hit itself!");
+			killSnake();
+		} else if (nextCellType == CellType.NORMAL) {
+			System.out.println("Ate a normal fruit!");
+			normalFruit.hitBehavior();
+			randomizeFruit(normalFruit);
+			
+		} else if (nextCellType == CellType.ROTTEN) {
+			System.out.println("Ate a rotten fruit!");
+			rottenFruit.hitBehavior();
+			randomizeFruit(rottenFruit);
+		} else if (nextCellType == CellType.SUPER) {
+			System.out.println("Ate a super fruit!");
+			superFruit.hitBehavior();
+			randomizeFruit(superFruit);
+		}
+		
 	}
+	
+	public void addTailProtection(int n) {
+		tailProtection += n;
+	}
+	public void resetTailProtection() {
+		tailProtection = 0;
+	}
+	
+	//Protects against making the snake move against itself, killing it
+	public void setDirection(Direc direction) {
+		if (direction == Direc.UP && this.direction != Direc.DOWN) {
+			nextDirection = direction;
+		} else if (direction == Direc.RIGHT && this.direction != Direc.LEFT) {
+			nextDirection = direction;
+		} else if (direction == Direc.DOWN && this.direction != Direc.UP) {
+			nextDirection = direction;
+		} else if (direction == Direc.LEFT && this.direction != Direc.RIGHT) {
+			nextDirection = direction;
+		}
+	}
+	
 	public Direc getDirection() {
 		return direction;
 	}
 	
 	public Board getBoard() {
 		return board;
+	}
+	
+	//Whatever happens when the snake needs to die goes in here
+	public void killSnake() {
+		System.exit(0);
 	}
 }
