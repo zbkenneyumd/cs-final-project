@@ -27,3 +27,9 @@ Added a statement to detect if tail is protected or removed
 Realized that board cell type may not match cell object type, investigated
 	- Found that moveSnake was resetting the cell behind the head and not the tail
 	  cell, problem resolved
+	  
+Bug three: 2:21 AM 12/16/2026
+Issue: Release test for addPlayer failed
+Troubleshooting:
+	- scores.txt file revealed that the player was added without adding a new line
+Line break after each player added

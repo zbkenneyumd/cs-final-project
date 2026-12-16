@@ -12,12 +12,10 @@ public class GameWindow extends JComponent {
 	private static final int CELL_SIZE = 30;
 	public static final int PANEL_WIDTH = CELL_SIZE * GRID_SIZE;
 	public static final int PANEL_HEIGHT = CELL_SIZE * GRID_SIZE;
-	private JPanel gameGrid;
 	private MainGame game;
 	private Timer timer;
 	
 	public GameWindow(MainGame game) {
-		gameGrid = new JPanel();
 		setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
 		this.game = game;
 		initializeKeyBinds();
@@ -28,9 +26,10 @@ public class GameWindow extends JComponent {
 				game.moveSnake();
 				if (game.getState() == -1) {
 					timer.stop();
+					game.endGame();
 				}
 				repaint();
-				System.out.println(game.getDirection() + "\n");
+				if (MainGame.DEBUG) System.out.println(game.getDirection() + "\n");
 			}
 		});
 	}
@@ -103,7 +102,10 @@ public class GameWindow extends JComponent {
 		//Starts the game
 		actionMap.put("enter", new AbstractAction() {
 			public void actionPerformed(ActionEvent e) {
-				timer.start();
+				if (game.getState() == 0) {
+					timer.start();
+				}
+				
 			}
 		});
 		//Closes the whole game
@@ -113,4 +115,5 @@ public class GameWindow extends JComponent {
 			}
 		});
 	}
+
 }

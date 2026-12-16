@@ -1,10 +1,8 @@
 package gui;
 
 import javax.swing.*;
-import snakeGame.MainGame;
-
+import snakeGame.*;
 import java.awt.*;
-import java.util.Scanner;
 
 //This is the class to run to play the actual game
 public class SnakeGame  {
@@ -15,15 +13,10 @@ public class SnakeGame  {
 	private static final String TITLE = "Snake Game";
 	
 	public static void main(String[] args) {
-		Scanner scanner = new Scanner(System.in);
 		MainGame game = new MainGame();
 		
 		//Welcoming the player
-		System.out.println("Welcome to snake!");
-		System.out.print("Enter a username to continue: ");
-		String user = scanner.nextLine();
-		System.out.println("Press enter to start!");
-		scanner.nextLine();
+		game.welcomePlayer();
 		
 		//Sets up the game board and menus
 		//Need to add a main menu and maybe an end screen?

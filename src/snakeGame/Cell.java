@@ -1,7 +1,5 @@
 package snakeGame;
 
-import java.util.ArrayList;
-
 public class Cell {
 	private int x;
 	private int y;

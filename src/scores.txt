@@ -1,0 +1,13 @@
+Zach 250
+Gregory -100
+James 250
+wwwww 35
+notGreg 25
+zbken 265
+myUsername -40
+myName -25
+myName 105
+thisisaname 25
+anotherone 25
+MEAGAIN 0
+gameIsDone? 185

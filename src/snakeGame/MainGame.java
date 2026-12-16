@@ -1,17 +1,16 @@
 package snakeGame;
 
-import gui.*;
-
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.Scanner;
 
 public class MainGame {
 	public static final int GRID_SIZE = 20;
 	public static final int GAME_PAUSED = 0;
 	public static final int GAME_ON = 1;
 	public static final int GAME_OVER = -1;
+	public static boolean DEBUG = false;
 	//Directions the snake can be moving in
-	
 	private int score;
 	private int gameState;
 	private ArrayList<Cell> snake;
@@ -21,12 +20,14 @@ public class MainGame {
 	private SuperFruit superFruit;
 	private RottenFruit rottenFruit;
 	private NormalFruit normalFruit;
+	private Player player;
 	private Direc direction;
 	private Direc nextDirection;
 	
 	public MainGame() {
 		board = new Board(GRID_SIZE, GRID_SIZE);
 		gameState = GAME_PAUSED;
+		player = new Player("", 0);
 		//Snake setup
 		snake = new ArrayList<Cell>();
 		snake.add(new Cell(GRID_SIZE/2,GRID_SIZE/2, CellType.SNAKE));
@@ -60,6 +61,9 @@ public class MainGame {
 		direction = nextDirection;
 		Cell nextHead = nextCell();
 		checkCollision(nextHead);
+		if (gameState == -1) {
+			return;
+		}
 		nextHead.setType(CellType.SNAKE);
 		nextHead.setDirection(direction);
 		
@@ -70,13 +74,15 @@ public class MainGame {
 			board.clearCell(tail.getX(), tail.getY());
 		}  else {
 			tailProtection--;
-			System.out.println("Tail protected!");
+			if (DEBUG) System.out.println("Tail protected!");
 		}
 		//Add the head in the new location
 		snake.add(0, nextHead);
 		board.setCellType(nextHead.getX(), nextHead.getY(), CellType.SNAKE);
-		for (Cell cell : snake) {
-			System.out.print(cell.toString() + ", ");
+		if (DEBUG) {
+			for (Cell cell : snake) {
+				System.out.print(cell.toString() + ", ");
+			}
 		}
 	}
 	//Finds the next cell the snake will go to and returns it
@@ -96,7 +102,7 @@ public class MainGame {
 		} else if (direction == Direc.LEFT && x > 0) {
 			nextCell = board.getCell(x-1, y);
 		} else {
-			System.out.println("Hit a wall!");
+			if (DEBUG) System.out.println("Hit a wall!");
 			killSnake();
 			return new Cell(0,0);
 		}
@@ -109,26 +115,26 @@ public class MainGame {
 		CellType nextCellType = board.getCellType(nextHead.getX(), nextHead.getY());
 		//Defines behavior for hitting a snake or various fruit
 		if (nextCellType == CellType.SNAKE) {
-			System.out.println("Snake hit itself!");
+			if (DEBUG) System.out.println("Snake hit itself!");
 			killSnake();
 		} 
 		//NORMAL FRUIT COLLISION BEHAVIOR
 		else if (nextCellType == CellType.NORMAL) {
-			System.out.println("Ate a normal fruit!");
+			if (DEBUG) System.out.println("Ate a normal fruit!");
 			score += normalFruit.getScoreChange();
 			tailProtection += normalFruit.getLengthChange();
 			randomizeFruit(normalFruit);
 		}
 		//ROTTEN FRUIT COLLISION BEHAVIOR
 		else if (nextCellType == CellType.ROTTEN) {
-			System.out.println("Ate a rotten fruit!");
+			if (DEBUG) System.out.println("Ate a rotten fruit!");
 			score += rottenFruit.getScoreChange();
 			resetTailProtection();	//snake loses any potential growth
 			randomizeFruit(rottenFruit);
 		}
 		//SUPER FRUIT COLLISION BEHAVIOR
 		else if (nextCellType == CellType.SUPER) {
-			System.out.println("Ate a super fruit!");
+			if (DEBUG) System.out.println("Ate a super fruit!");
 			score += superFruit.getScoreChange();
 			tailProtection += superFruit.getLengthChange();
 			randomizeFruit(superFruit);
@@ -177,12 +183,41 @@ public class MainGame {
 	public void setState(int state) {
 		gameState = state;
 	}
+	public void setUsername(String user) {
+		player.setUsername(user);
+	}
 	
 	//Whatever happens when the snake needs to die goes in here
 	public void killSnake() {
 		gameState = -1;
+	}
+	public void welcomePlayer() {
+		Scanner scanner = new Scanner(System.in);
+		System.out.println("Welcome to snake!");
+		System.out.print("Enter a username to continue: ");
+		while (true) {
+			String username = scanner.nextLine();
+			if (username.length() > 0 && username.length() < 13) {
+				player.setUsername(username);
+				break;
+			} else {
+				System.out.println("Username must be between 0 and 13 characters!");
+				System.out.print("New username: ");
+			}
+		}
+		scanner.close();
+		System.out.println("Press enter to start!");
+	}
+	public void endGame() {
+		player.setScore(score);
 		System.out.println("\n==========GAME OVER==========");
-		System.out.println("Score: " + score + "\nLength: " + snake.size());
-		System.out.println("=============================\n");
+		ScoreManager.addPlayer(player);
+		System.out.print(ScoreManager.playerIndex(player) + " ");
+		System.out.println(player);
+		System.out.println("==========LEADERBOARD========");
+		System.out.println(ScoreManager.playersToString(5));
+	}
+	public boolean getDebug() {
+		return DEBUG;
 	}
 }
