@@ -4,7 +4,7 @@ This repository is for my final project of my introductory computer science clas
 
 
 
-![Snake Game in Action](documents/Snake Game.png "Snake Game in Action")
+![Snake Game in Action](/documents/Snake-Game.png)
 
 
 
