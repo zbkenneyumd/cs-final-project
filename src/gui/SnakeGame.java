@@ -28,13 +28,16 @@ public class SnakeGame  {
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setLayout(new GridBagLayout());
             //Game area setup
-            GameWindow gameWindow = new GameWindow(game);
+            GameWindow gameWindow = new GameWindow(game, () -> {
+            	frame.dispose();
+            });
             gameWindow.setBorder(BorderFactory.createMatteBorder(4,4,4,4,Color.darkGray));
             frame.add(gameWindow);
             frame.setVisible(true);
             frame.setAlwaysOnTop(true);	//best way I could pull it to the front
             frame.setAlwaysOnTop(false);
         });
+		
 		
 		
 	}

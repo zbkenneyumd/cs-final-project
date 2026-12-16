@@ -197,12 +197,15 @@ public class MainGame {
 		System.out.print("Enter a username to continue: ");
 		while (true) {
 			String username = scanner.nextLine();
-			if (username.length() > 0 && username.length() < 13) {
-				player.setUsername(username);
-				break;
-			} else {
+			if (username.contains(" ") || username.contains("\\")) {
+				System.out.println("Username cannot contain a space or backslash \"\\\"!");
+				System.out.print("New username: ");
+			} else if (username.length() < 1 || username.length() > 12) {
 				System.out.println("Username must be between 0 and 13 characters!");
 				System.out.print("New username: ");
+			} else {
+				player.setUsername(username);
+				break;
 			}
 		}
 		scanner.close();
@@ -215,7 +218,11 @@ public class MainGame {
 		System.out.print(ScoreManager.playerIndex(player) + " ");
 		System.out.println(player);
 		System.out.println("==========LEADERBOARD========");
-		System.out.println(ScoreManager.playersToString(5));
+		if (ScoreManager.loadPlayers().size() > 9) {
+			System.out.println(ScoreManager.playersToString(10));
+		} else {
+			System.out.println(ScoreManager.playersToString());
+		}
 	}
 	public boolean getDebug() {
 		return DEBUG;

@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public class ScoreManager {
 	
-	private static final String PLAYER_FILE = "src/scores.txt";
+	private static final String PLAYER_FILE = "score-file/scores.txt";
 	
 	public static ArrayList<Player> loadPlayers() {
 		ArrayList<Player> players = new ArrayList<>();
@@ -71,9 +71,9 @@ public class ScoreManager {
 	
 	//Finds a player, used for current run leaderboard position
 	public static int playerIndex(Player player) {
-		ArrayList<Player> players = loadPlayers();
 		String username = player.getUsername();
 		int score = player.getScore();
+		ArrayList<Player> players = loadPlayers();
 		//Iterates through players to find a matching username and score
 		for (int i = 0; i < players.size(); i++) {
 			if (players.get(i).getUsername().equals(username) &&

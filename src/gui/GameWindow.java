@@ -15,7 +15,7 @@ public class GameWindow extends JComponent {
 	private MainGame game;
 	private Timer timer;
 	
-	public GameWindow(MainGame game) {
+	public GameWindow(MainGame game, Runnable closeWindow) {
 		setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
 		this.game = game;
 		initializeKeyBinds();
@@ -27,6 +27,7 @@ public class GameWindow extends JComponent {
 				if (game.getState() == -1) {
 					timer.stop();
 					game.endGame();
+					closeWindow.run();
 				}
 				repaint();
 				if (MainGame.DEBUG) System.out.println(game.getDirection() + "\n");
