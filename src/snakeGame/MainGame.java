@@ -65,7 +65,6 @@ public class MainGame {
 			return;
 		}
 		nextHead.setType(CellType.SNAKE);
-		nextHead.setDirection(direction);
 		
 		//remove old cell if tail is not protected
 		if (tailProtection == 0) {
