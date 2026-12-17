@@ -3,9 +3,4 @@ Gregory -100
 James 250
 zbken 265
 w 95
-w 195
-w 25
-w 25
-ss 35
-w 25
-w 215
+MeTesting 195
