@@ -1,0 +1,44 @@
+================================================================================
+Runtime Testing
+================================================================================
+Since this is a game, once the game was functional I ended up testing things
+in the game itself, as test cases just weren't as efficient for these kinds of
+tests. Below is a list of many things I tested within the game, and if it works
+or not.
+
+Test 1: Game wait/close
+- Game should wait for the user to press enter before starting the game
+- Escape key should instantly close window
+--> Verified
+--> Verified enter doesn't do anything during game or during game over
+--> Verified escape closes window but not console
+
+Test 2: Snake wall & self collision
+- game should enter end state when snake hits wall, or when snake hits self
+--> Verified Self-collision
+--> Verified wall collision (no out of bounds exception)
+
+Test 3: Double direction input
+- Snake should only be able to change direction once in a tick, so it can't hit
+  itself if the user tries to turn twice very quickly
+--> Verified
+
+Test 4: Fruit behavior
+- Fruits should demonstrate proper length and score changes when eaten
+--> Verified Normal fruit (Add 10 score, 1 length)
+--> Verified Super fruit (Add 25 score, 3 length)
+--> Verified Rotten fruit (Remove 50 score)
+
+Test 5: End game behavior
+- When game ends, user is prompted in console, game window is closed, and 
+  leaderboard is generated alongside player data
+--> Verified window closing, player data and leaderboard generation
+
+Test 6: Fruit randomization & Rotten fruit behavior
+- If a fruit tries to randomize on an occupied cell, it will rerandomize until
+  it finds an unoccupied cell.
+- Black fruits instantly stop any tail growth from other fruits. This case is 
+  extremely rare with the current game setup, but it's intended to exist.
+--> Verified by giving snake infinite tail growth and a print statement for when
+	the fruitRandomization method is called recursively
+--> Verified rotten fruit by eating one while snake had infinite tail growth

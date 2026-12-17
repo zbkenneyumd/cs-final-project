@@ -20,11 +20,13 @@ public class Player implements Comparable<Player> {
 	}
 	//No unnecessarily long usernames allowed
 	public void setUsername(String username) {
-		if (username != "" && username.length() < 13) {
+		if (username != "" && username.length() < 13 &&
+				!username.contains(" ") && !username.contains("\\")) {
 			this.username = username;
 		} else {
 			throw new UnsupportedOperationException(
-					"Username must be between 1 and 12 characters!");
+					"Username must be between 1 and 12 characters"
+					+ " with no whitespace or \\!");
 		}
 	}
 	

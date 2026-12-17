@@ -16,7 +16,7 @@ public class PublicTests {
 	public void pub01GetPlayer() {
 		ArrayList<Player> players = ScoreManager.loadPlayers();
 		System.out.println("\npub01GetPlayerList Test: ");
-		System.out.println("Expected:Player: John, Score: 700\n" +
+		System.out.println("Expected:Player: zbken, Score: 265\n" +
 							"Actual:  " + players.get(0));
 	}
 	//Testing full score list printing
@@ -33,5 +33,33 @@ public class PublicTests {
 		System.out.println(ScoreManager.playersToString(3));
 	}
 	
-	
+	//Checks that username can't have a space
+	@Test
+	public void pub04SetUsername() {
+		System.out.println("\npub04SetUsername Test:");
+		Player player = new Player("Bob", 10);
+		try {
+			player.setUsername("B ob");
+		} catch (UnsupportedOperationException e){
+			System.out.println("Invalid name caught!");
+		}
+		
+	}
+	//Checks that username can't have a \
+	@Test
+	public void pub05SetUsername() {
+		System.out.println("\npub04SetUsername Test:");
+		Player player = new Player("Bob", 10);
+		try {
+			player.setUsername("Bo\\tb");
+		} catch (UnsupportedOperationException e){
+			System.out.println("Invalid name caught!");
+		}
+	}
+	//
+	@Test
+	public void pub06FruitRandomization() {
+		System.out.println("\npub06FruitRandomization Test:");
+		
+	}
 }

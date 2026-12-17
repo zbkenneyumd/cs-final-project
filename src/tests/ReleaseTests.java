@@ -14,8 +14,8 @@ import snakeGame.*;
  *Should be undone within the same or very next test
  */
 public class ReleaseTests {
-	//Testing full score list printing
 	
+	//Testing full score list printing
 	@Test
 	public void rel01AddPlayer() {
 		System.out.println("\nrel01AddPlayer Test: ");
@@ -27,5 +27,7 @@ public class ReleaseTests {
 		System.out.println("New list:");
 		System.out.println(ScoreManager.playersToString());
 	}
+	//I thought there would be more but I ended up not using any other methods
+	//that modify the txt file...
 	
 }

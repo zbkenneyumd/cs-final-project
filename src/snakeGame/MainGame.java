@@ -53,6 +53,7 @@ public class MainGame {
 			fruitCell.setCell(randX, randY);
 			board.setCellType(randX, randY, fruitCell.getType());
 		} else {
+			if (DEBUG) System.out.println("FRUIT RERANDOMIZED!");
 			randomizeFruit(fruitCell);
 		}
 	}
