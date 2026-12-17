@@ -193,7 +193,15 @@ public class MainGame {
 	}
 	public void welcomePlayer() {
 		Scanner scanner = new Scanner(System.in);
-		System.out.println("Welcome to snake!");
+		System.out.println("Welcome to snake!\n"
+				+ "-----------------------------------------\n"
+				+ "There are three fruits:\n"
+				+ "Normal (red): Adds 1 length and 10 score\n"
+				+ "Super (cyan): Adds 3 length and 25 score\n"
+				+ "Rotten (black): Removes 50 score\n"
+				+ "-----------------------------------------\n"
+				+ "Enter starts the game, escape closes it.\n"
+				+ "Don't hit the wall or yourself. Have fun!\n");
 		System.out.print("Enter a username to continue: ");
 		while (true) {
 			String username = scanner.nextLine();
