@@ -32,7 +32,7 @@ public class ScoreManager {
 	public static void addPlayer(Player player) {
 		try (BufferedWriter writer =
 				new BufferedWriter(new FileWriter(PLAYER_FILE, true))) {
-			writer.write(player.getUsername() + " " + player.getScore() + "\n");
+			writer.write("\n" + player.getUsername() + " " + player.getScore());
 		} catch (IOException e) {
 			System.out.println("Buffered Writer failed!");
 		}
